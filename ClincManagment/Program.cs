@@ -1,7 +1,9 @@
 using ClincManagment.contexts;
+using ClincManagment.profile;
 using ClincManagment.Repositores.classes;
 using ClincManagment.Repositores.interfaces;
 using Microsoft.EntityFrameworkCore;
+
 namespace ClincManagment
 {
     public class Program
@@ -9,7 +11,7 @@ namespace ClincManagment
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            #region services
             // Add services to the container.
 
             builder.Services.AddControllers();
@@ -20,8 +22,16 @@ namespace ClincManagment
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
 
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IClinicService , ClinicService>();
+            #endregion 
+
+            #region middlewares
             var app = builder.Build();
             await app.migrateANDseedAsync();
             // Configure the HTTP request pipeline.
@@ -31,15 +41,16 @@ namespace ClincManagment
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
+            
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
 
-
+            
             app.MapControllers();
 
             app.Run();
+            #endregion
         }
     }
 }
