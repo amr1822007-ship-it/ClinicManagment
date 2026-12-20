@@ -1,0 +1,45 @@
+using ClincManagment.contexts;
+using ClincManagment.Repositores.classes;
+using ClincManagment.Repositores.interfaces;
+using Microsoft.EntityFrameworkCore;
+namespace ClincManagment
+{
+    public class Program
+    {
+        public static async Task Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+
+            builder.Services.AddControllers();
+            //builder.Services.AddOpenApi();
+
+            builder.Services.AddSwaggerGen();
+            builder.Services.AddDbContext<clinicDBcontext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+            var app = builder.Build();
+            await app.migrateANDseedAsync();
+            // Configure the HTTP request pipeline.
+            if (app.Environment.IsDevelopment())
+            {
+                //app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
+
+            app.UseHttpsRedirection();
+
+            app.UseAuthorization();
+
+
+            app.MapControllers();
+
+            app.Run();
+        }
+    }
+}
