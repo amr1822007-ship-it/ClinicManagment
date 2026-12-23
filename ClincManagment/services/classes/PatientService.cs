@@ -33,7 +33,7 @@ namespace ClinicManagment.services.classes
         {
             var patient = await _patientRepository.GetById(id, ct);
             if (patient == null) return false;
-            await _patientRepository.DeleteAsync(patient, ct);
+            await _patientRepository.DeleteAsync(id, ct);
             return true;
         }
 

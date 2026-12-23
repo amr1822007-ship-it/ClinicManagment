@@ -11,6 +11,6 @@ namespace ClincManagment.Repositores.interfaces
         Task<int> UpdateAsync(TEntity entity, CancellationToken ct = default);
         Task<int> DeleteAsync(int id, CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<TEntity, bool>> expression, CancellationToken ct = default);
-        Task DeleteAsync(patient patient, CancellationToken ct);
+        
     }
 }
