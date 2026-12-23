@@ -2,6 +2,7 @@
 using ClincManagment.Repositores.interfaces;
 using Microsoft.EntityFrameworkCore;
 using ClincManagment.contexts;
+using System.Linq.Expressions;
 namespace ClincManagment.Repositores.classes
 {
     public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity
@@ -18,6 +19,11 @@ namespace ClincManagment.Repositores.classes
         {
             _Set.AddAsync(entity);
             return await _dbcontext.SaveChangesAsync(ct);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> expression, CancellationToken ct = default)
+        {
+            return await _Set.AnyAsync(expression, ct);
         }
 
         public async Task<int> DeleteAsync(int id, CancellationToken ct = default)

@@ -2,6 +2,11 @@ using ClincManagment.contexts;
 using ClincManagment.profile;
 using ClincManagment.Repositores.classes;
 using ClincManagment.Repositores.interfaces;
+using ClincManagment.services.classes;
+using ClincManagment.services.interfaces;
+using ClinicManagment.Exceptions;
+using ClinicManagment.services.classes;
+using ClinicManagment.services.interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClincManagment
@@ -28,7 +33,9 @@ namespace ClincManagment
             });
 
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-            builder.Services.AddScoped<IClinicService , ClinicService>();
+            builder.Services.AddScoped< IClinicservice, clinicService>();
+            builder.Services.AddScoped<IPatientService, PatientService>();
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
             #endregion 
 
             #region middlewares

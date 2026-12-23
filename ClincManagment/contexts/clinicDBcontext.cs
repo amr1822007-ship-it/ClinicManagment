@@ -1,4 +1,5 @@
 ﻿using ClincManagment.Entites;
+using ClinicManagment.Entites;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClincManagment.contexts
@@ -14,5 +15,6 @@ namespace ClincManagment.contexts
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(clinicDBcontext).Assembly);
         }
         public DbSet<clinic> clinics { get; set; }
+        public DbSet<patient> patients { get; set; }
     }
 }

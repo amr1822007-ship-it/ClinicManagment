@@ -6,7 +6,7 @@
         public string speciality { get; set;} = null;
         public string location { get; set; } = null;
         public string phone { get; set; } = null;
-        bool isActive { get; set; } = true;
+        public bool isActive { get; set; } = true;
 
     }
 }

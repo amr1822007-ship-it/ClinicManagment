@@ -1,9 +1,11 @@
-﻿using System.Text.Json.Serialization;
-using System.Text.Json;
+﻿
 using ClincManagment.contexts;
-using Microsoft.EntityFrameworkCore;
 using ClincManagment.Entites;
-using System.Data.Common;
+using ClinicManagment.Entites;
+using Microsoft.EntityFrameworkCore;
+
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace ClincManagment.Dataseeding
 {
@@ -17,7 +19,14 @@ namespace ClincManagment.Dataseeding
                 logger.LogInformation($"Seeding {clinics.Count} clinics");
             }
 
-            if(dbcontext.ChangeTracker.HasChanges()){
+            if(!await dbcontext.patients.AnyAsync(ct))
+            {
+                var patients = LoadFromJson<patient>(filepath, "patients.json");
+                dbcontext.patients.AddRange(patients);
+                logger.LogInformation($"Seeding {patients.Count} patients");
+            }
+
+            if (dbcontext.ChangeTracker.HasChanges()){
                 await dbcontext.SaveChangesAsync(ct);
             }
         }
@@ -31,7 +40,7 @@ namespace ClincManagment.Dataseeding
             }
             
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-
+            options.Converters.Add(new JsonStringEnumConverter());
             return JsonSerializer.Deserialize<List<T>>(File.ReadAllText(path), options) ?? new List<T>();
         }
     }

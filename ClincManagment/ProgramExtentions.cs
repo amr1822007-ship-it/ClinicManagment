@@ -23,7 +23,7 @@ namespace ClincManagment
                 await dbcontext.Database.MigrateAsync();
             }
 
-            var filespath = Path.Combine(app.Environment.ContentRootPath, "Dataseeding", "SeedData");
+            var filespath = Path.Combine(app.Environment.ContentRootPath, "Dataseeding", "Files");
             await ClinicDataseeder.seedAsync(dbcontext, filespath, logger);
         }
     }
